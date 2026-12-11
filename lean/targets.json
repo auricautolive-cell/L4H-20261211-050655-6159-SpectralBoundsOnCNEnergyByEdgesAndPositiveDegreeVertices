@@ -24,6 +24,30 @@
           "value": "CN 能量一般难以计算；用边数与度数给出简单上界，可统一地与完全图的值（阶数减一与阶数减二之积的两倍）作比较。该度数和上界是本文群、环、团和小图结果的核心工具。\n\n把 CN 矩阵写成各顶点邻域上的块之和，每块是阶数等于该顶点度数的全一矩阵减去单位矩阵，利用迹范数三角不等式，能量不超过各块能量之和，而每块至多为度数减一与零中较大者的两倍。对度数求和得边数的四倍减去正度顶点数的两倍；当图至少有一条边时，边数四倍这一上界的严格性由比较得出。"
         }
       },
+      "review": {
+        "boundary_cases": "m=0 (edgeless graph, incl. empty vertex set): both sides are 0, equality holds. For m>0 the bound 4m is strict.",
+        "correspondence": {
+          "conclusion": "E_CN(H) ≤ 4m; E_CN(H) ≤ 2·Σ_v max(d(v)-1,0); and that sum times 2 equals 4m-2r; E_CN(H)=4m iff m=0.",
+          "correspondence": "cnEnergy sums |eigenvalues| of the Hermitian matrix adjMatrix^2 - degMatrix, which is the source's CN(H)=A^2-D (the dite guard never fires because the matrix is symmetric). The statement quantifies over all finite simple graphs and states exactly the two inequalities, the identity 2Σmax(d-1,0)=4m-2r (via the count of positive-degree vertices), and E_CN=4m iff m=0.",
+          "definitions": "For a finite simple graph H with adjacency matrix A and diagonal degree matrix D, CN(H)=A^2-D (entries |N(u)∩N(v)| off the diagonal, 0 on the diagonal). E_CN(H)=sum of |λ_i| over all eigenvalues (with multiplicity) of the real symmetric matrix CN(H). d_H(v) is the degree.",
+          "hypotheses": "None beyond H finite and simple.",
+          "reviewer": "site-review-rRXXJpQAHmSYG-tDvq-9uKuLccbDcRPWO-OD0nFfDdo",
+          "scope": "Original curated target direct-6a7897a744fe7f28623d5c42 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "For a finite simple graph $H$ with adjacency matrix $A$ and degree matrix $D$, the common-neighborhood (CN) matrix is $CN(H)=A^2-D$ (off-diagonal entry $|N(u)\\cap N(v)|$, diagonal $0$), and $E_{CN}(H)$ is the sum of the absolute values of its eigenvalues. Let $H$ be any finite simple graph with $m$ edges and $r$ vertices of positive degree. Then $E_{CN}(H)\\le 4m$ and $E_{CN}(H)\\le 2\\sum_v\\max\\{d_H(v)-1,0\\}=4m-2r$. Moreover $E_{CN}(H)=4m$ if and only if $m=0$."
+        },
+        "dependencies": "Trace-norm triangle inequality (Jannat–Nath–Das Lemma 4.2), CN(H)=A^2-D, CN(H)=sum_v B_v with B_v = J_d-I_d block.",
+        "domains": "H is any finite simple graph (vertex type finite, possibly empty or with isolated vertices); m = number of edges, r = number of vertices of positive degree (naturals); E_CN real.",
+        "evidence": {
+          "audit_sha256": "234f7702994f61ece44536e27d6d91ad4570170adb121c0668e0fd10fc1d2c6d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "203c76653b5b2dfd7da55b60f69fca8f2eb67e51a4510e9d3a9d0cdea2067758"
+        },
+        "nonvacuity": "Any graph works, e.g. K_3 with m=3, r=3 gives E_CN=4 ≤ 6 ≤ 12.",
+        "preparer": "site-publication-d6ffabde9bab14e9169c7548347458f1575d143c",
+        "reviewer": "site-review-rRXXJpQAHmSYG-tDvq-9uKuLccbDcRPWO-OD0nFfDdo",
+        "source_sha256": "ee28b2c59d69b6ca201a5cb0b9f3614be57b051546a65ee37529bf0de4f72c14",
+        "target_digest": "a4be1f612ed5a5d8f27a66d4fa167d722ad376b359efe02ea1f71e25d353ebc9"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "d6ffabde9bab14e9169c7548347458f1575d143c",
         "sha256": "ee28b2c59d69b6ca201a5cb0b9f3614be57b051546a65ee37529bf0de4f72c14"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a4be1f612ed5a5d8f27a66d4fa167d722ad376b359efe02ea1f71e25d353ebc9"
     }
   }
