@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-050655-6159-SpectralBoundsOnCNEnergyByEdgesAndPositiveDegreeVertices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple graph $H$ with adjacency matrix $A$ and degree matrix $D$, the common-neighborhood (CN) matrix is $CN(H)=A^2-D$ (off-diagonal entry $|N(u)\\cap N(v)|$, diagonal $0$), and $E_{CN}(H)$ is the sum of the absolute values of its eigenvalues. Let $H$ be any finite simple graph with $m$ edges and $r$ vertices of positive degree. Then $E_{CN}(H)\\le 4m$ and $E_{CN}(H)\\le 2\\sum_v\\max\\{d_H(v)-1,0\\}=4m-2r$. Moreover $E_{CN}(H)=4m$ if and only if $m=0$.",
+          "title": "Spectral bounds on CN energy by edges and positive-degree vertices",
+          "value": "The CN energy is hard to compute in general; a simple bound in terms of edge and degree data gives a uniform way to compare it with the complete-graph value, twice the product of one less than the order and two less than the order. This degree-sum bound is the engine for the group, ring, clique and small-graph results of the note.\n\nWriting the CN matrix as a sum over vertices of blocks, each the all-ones matrix minus the identity matrix of size equal to the degree, supported on the neighbourhood of each vertex, the trace-norm triangle inequality bounds the energy by the sum of the block energies, each at most twice the larger of the degree minus one and zero. Summing degrees gives four times the number of edges minus twice the number of vertices of positive degree, and the strictness of the bound of four times the number of edges for graphs with at least one edge follows by comparison."
+        },
+        "zh": {
+          "statement": "对有限简单图 $H$，设 $A$ 为邻接矩阵，$D$ 为度数对角矩阵，共同邻域（CN）矩阵为 $CN(H)=A^2-D$（非对角元为 $|N(u)\\cap N(v)|$，对角元为 $0$），$E_{CN}(H)$ 为其全部特征值绝对值之和。设 $H$ 为任意有限简单图，有 $m$ 条边、$r$ 个正度顶点。则 $E_{CN}(H)\\le 4m$，且 $E_{CN}(H)\\le 2\\sum_v\\max\\{d_H(v)-1,0\\}=4m-2r$。并且 $E_{CN}(H)=4m$ 当且仅当 $m=0$。",
+          "title": "用边数与正度顶点数给出的 CN 能量谱界",
+          "value": "CN 能量一般难以计算；用边数与度数给出简单上界，可统一地与完全图的值（阶数减一与阶数减二之积的两倍）作比较。该度数和上界是本文群、环、团和小图结果的核心工具。\n\n把 CN 矩阵写成各顶点邻域上的块之和，每块是阶数等于该顶点度数的全一矩阵减去单位矩阵，利用迹范数三角不等式，能量不超过各块能量之和，而每块至多为度数减一与零中较大者的两倍。对度数求和得边数的四倍减去正度顶点数的两倍；当图至少有一条边时，边数四倍这一上界的严格性由比较得出。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 84–89",
+        "path": "README.md",
+        "prior_credit": "Proved by Ma and Zhang. The estimate that the CN energy is at most four times the number of edges is credited to Jannat, Nath and Das (Remark 4.7, eq. (6)); the identity expressing the CN matrix as the square of the adjacency matrix minus the degree matrix is credited to Alwardi, Soner and Gutman.",
+        "revision": "d6ffabde9bab14e9169c7548347458f1575d143c",
+        "sha256": "ee28b2c59d69b6ca201a5cb0b9f3614be57b051546a65ee37529bf0de4f72c14"
+      },
+      "state": "preparing",
+      "target_digest": "a4be1f612ed5a5d8f27a66d4fa167d722ad376b359efe02ea1f71e25d353ebc9"
+    }
+  }
 }
