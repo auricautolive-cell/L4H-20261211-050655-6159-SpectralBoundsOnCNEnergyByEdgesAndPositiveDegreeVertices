@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite simple graph $H$ with adjacency matrix $A$ and degree matrix $D$, the common-neighborhood (CN) matrix is $CN(H)=A^2-D$ (off-diagonal entry $|N(u)\\cap N(v)|$, diagonal $0$), and $E_{CN}(H)$ is the sum of the absolute values of its eigenvalues. Let $H$ be any finite simple graph with $m$ edges and $r$ vertices of positive degree. Then $E_{CN}(H)\\le 4m$ and $E_{CN}(H)\\le 2\\sum_v\\max\\{d_H(v)-1,0\\}=4m-2r$. Moreover $E_{CN}(H)=4m$ if and only if $m=0$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen Classical in\n/-- Source: CN matrix $\\mathrm{CN}(H)=A^2-D$ and energy $E_{CN}(H)=\\sum_i|\\lambda_i(\\mathrm{CN}(H))|$\n(eigenvalues of the real symmetric matrix, with multiplicity). -/\nnoncomputable def cnEnergy {V : Type} [Fintype V] (G : SimpleGraph V) : ℝ :=\n  if h : ((G.adjMatrix ℝ) ^ 2 - G.degMatrix ℝ).IsHermitian then ∑ i, |h.eigenvalues i| else 0\n\nopen Classical in\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    cnEnergy G ≤ 4 * (G.edgeFinset.card : ℝ) ∧\n    cnEnergy G ≤ 2 * ∑ v, max ((G.degree v : ℝ) - 1) 0 ∧\n    2 * ∑ v, max ((G.degree v : ℝ) - 1) 0\n      = 4 * (G.edgeFinset.card : ℝ) - 2 * ((Finset.univ.filter (fun v => 0 < G.degree v)).card : ℝ) ∧\n    (cnEnergy G = 4 * (G.edgeFinset.card : ℝ) ↔ G.edgeFinset.card = 0)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d6ffabde9bab14e9169c7548347458f1575d143c",
+  "reading": {
+    "en": {
+      "contribution": "Writing the CN matrix as a sum over vertices of blocks, each the all-ones matrix minus the identity matrix of size equal to the degree, supported on the neighbourhood of each vertex, the trace-norm triangle inequality bounds the energy by the sum of the block energies, each at most twice the larger of the degree minus one and zero. Summing degrees gives four times the number of edges minus twice the number of vertices of positive degree, and the strictness of the bound of four times the number of edges for graphs with at least one edge follows by comparison.",
+      "credit": "Proved by Ma and Zhang. The estimate that the CN energy is at most four times the number of edges is credited to Jannat, Nath and Das (Remark 4.7, eq. (6)); the identity expressing the CN matrix as the square of the adjacency matrix minus the degree matrix is credited to Alwardi, Soner and Gutman.",
+      "motivation": "The CN energy is hard to compute in general; a simple bound in terms of edge and degree data gives a uniform way to compare it with the complete-graph value, twice the product of one less than the order and two less than the order. This degree-sum bound is the engine for the group, ring, clique and small-graph results of the note.",
+      "statement": "For a finite simple graph $H$ with adjacency matrix $A$ and degree matrix $D$, the common-neighborhood (CN) matrix is $CN(H)=A^2-D$ (off-diagonal entry $|N(u)\\cap N(v)|$, diagonal $0$), and $E_{CN}(H)$ is the sum of the absolute values of its eigenvalues. Let $H$ be any finite simple graph with $m$ edges and $r$ vertices of positive degree. Then $E_{CN}(H)\\le 4m$ and $E_{CN}(H)\\le 2\\sum_v\\max\\{d_H(v)-1,0\\}=4m-2r$. Moreover $E_{CN}(H)=4m$ if and only if $m=0$.",
+      "title": "Spectral bounds on CN energy by edges and positive-degree vertices"
+    },
+    "zh": {
+      "contribution": "把 CN 矩阵写成各顶点邻域上的块之和，每块是阶数等于该顶点度数的全一矩阵减去单位矩阵，利用迹范数三角不等式，能量不超过各块能量之和，而每块至多为度数减一与零中较大者的两倍。对度数求和得边数的四倍减去正度顶点数的两倍；当图至少有一条边时，边数四倍这一上界的严格性由比较得出。",
+      "credit": "由 Ma 与 Zhang 证明。CN 能量至多为边数四倍这一估计归功于 Jannat、Nath 与 Das（Remark 4.7，式(6)）；CN 矩阵等于邻接矩阵的平方减去度数矩阵这一恒等式归功于 Alwardi、Soner 与 Gutman。",
+      "motivation": "CN 能量一般难以计算；用边数与度数给出简单上界，可统一地与完全图的值（阶数减一与阶数减二之积的两倍）作比较。该度数和上界是本文群、环、团和小图结果的核心工具。",
+      "statement": "对有限简单图 $H$，设 $A$ 为邻接矩阵，$D$ 为度数对角矩阵，共同邻域（CN）矩阵为 $CN(H)=A^2-D$（非对角元为 $|N(u)\\cap N(v)|$，对角元为 $0$），$E_{CN}(H)$ 为其全部特征值绝对值之和。设 $H$ 为任意有限简单图，有 $m$ 条边、$r$ 个正度顶点。则 $E_{CN}(H)\\le 4m$，且 $E_{CN}(H)\\le 2\\sum_v\\max\\{d_H(v)-1,0\\}=4m-2r$。并且 $E_{CN}(H)=4m$ 当且仅当 $m=0$。",
+      "title": "用边数与正度顶点数给出的 CN 能量谱界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-050655-6159-SpectralBoundsOnCNEnergyByEdgesAndPositiveDegreeVertices",
+  "review_scope": {
+    "boundary_cases": "m=0 (edgeless graph, incl. empty vertex set): both sides are 0, equality holds. For m>0 the bound 4m is strict.",
+    "correspondence": {
+      "conclusion": "E_CN(H) ≤ 4m; E_CN(H) ≤ 2·Σ_v max(d(v)-1,0); and that sum times 2 equals 4m-2r; E_CN(H)=4m iff m=0.",
+      "correspondence": "cnEnergy sums |eigenvalues| of the Hermitian matrix adjMatrix^2 - degMatrix, which is the source's CN(H)=A^2-D (the dite guard never fires because the matrix is symmetric). The statement quantifies over all finite simple graphs and states exactly the two inequalities, the identity 2Σmax(d-1,0)=4m-2r (via the count of positive-degree vertices), and E_CN=4m iff m=0.",
+      "definitions": "For a finite simple graph H with adjacency matrix A and diagonal degree matrix D, CN(H)=A^2-D (entries |N(u)∩N(v)| off the diagonal, 0 on the diagonal). E_CN(H)=sum of |λ_i| over all eigenvalues (with multiplicity) of the real symmetric matrix CN(H). d_H(v) is the degree.",
+      "hypotheses": "None beyond H finite and simple.",
+      "reviewer": "site-review-rRXXJpQAHmSYG-tDvq-9uKuLccbDcRPWO-OD0nFfDdo",
+      "scope": "Original curated target direct-6a7897a744fe7f28623d5c42 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "For a finite simple graph $H$ with adjacency matrix $A$ and degree matrix $D$, the common-neighborhood (CN) matrix is $CN(H)=A^2-D$ (off-diagonal entry $|N(u)\\cap N(v)|$, diagonal $0$), and $E_{CN}(H)$ is the sum of the absolute values of its eigenvalues. Let $H$ be any finite simple graph with $m$ edges and $r$ vertices of positive degree. Then $E_{CN}(H)\\le 4m$ and $E_{CN}(H)\\le 2\\sum_v\\max\\{d_H(v)-1,0\\}=4m-2r$. Moreover $E_{CN}(H)=4m$ if and only if $m=0$."
+    },
+    "dependencies": "Trace-norm triangle inequality (Jannat–Nath–Das Lemma 4.2), CN(H)=A^2-D, CN(H)=sum_v B_v with B_v = J_d-I_d block.",
+    "domains": "H is any finite simple graph (vertex type finite, possibly empty or with isolated vertices); m = number of edges, r = number of vertices of positive degree (naturals); E_CN real.",
+    "nonvacuity": "Any graph works, e.g. K_3 with m=3, r=3 gives E_CN=4 ≤ 6 ≤ 12.",
+    "preparer": "site-publication-d6ffabde9bab14e9169c7548347458f1575d143c",
+    "reviewer": "site-review-rRXXJpQAHmSYG-tDvq-9uKuLccbDcRPWO-OD0nFfDdo",
+    "source_sha256": "ee28b2c59d69b6ca201a5cb0b9f3614be57b051546a65ee37529bf0de4f72c14",
+    "target_digest": "a4be1f612ed5a5d8f27a66d4fa167d722ad376b359efe02ea1f71e25d353ebc9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 84–89",
+    "path": "README.md",
+    "prior_credit": "Proved by Ma and Zhang. The estimate that the CN energy is at most four times the number of edges is credited to Jannat, Nath and Das (Remark 4.7, eq. (6)); the identity expressing the CN matrix as the square of the adjacency matrix minus the degree matrix is credited to Alwardi, Soner and Gutman.",
+    "revision": "d6ffabde9bab14e9169c7548347458f1575d143c",
+    "sha256": "ee28b2c59d69b6ca201a5cb0b9f3614be57b051546a65ee37529bf0de4f72c14"
+  },
+  "source_digest": "ee28b2c59d69b6ca201a5cb0b9f3614be57b051546a65ee37529bf0de4f72c14",
+  "sources": {
+    "README.md": {
+      "sha256": "ee28b2c59d69b6ca201a5cb0b9f3614be57b051546a65ee37529bf0de4f72c14"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Classical in\n/-- Source: CN matrix $\\mathrm{CN}(H)=A^2-D$ and energy $E_{CN}(H)=\\sum_i|\\lambda_i(\\mathrm{CN}(H))|$\n(eigenvalues of the real symmetric matrix, with multiplicity). -/\nnoncomputable def cnEnergy {V : Type} [Fintype V] (G : SimpleGraph V) : ℝ :=\n  if h : ((G.adjMatrix ℝ) ^ 2 - G.degMatrix ℝ).IsHermitian then ∑ i, |h.eigenvalues i| else 0\n\nopen Classical in\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    cnEnergy G ≤ 4 * (G.edgeFinset.card : ℝ) ∧\n    cnEnergy G ≤ 2 * ∑ v, max ((G.degree v : ℝ) - 1) 0 ∧\n    2 * ∑ v, max ((G.degree v : ℝ) - 1) 0\n      = 4 * (G.edgeFinset.card : ℝ) - 2 * ((Finset.univ.filter (fun v => 0 < G.degree v)).card : ℝ) ∧\n    (cnEnergy G = 4 * (G.edgeFinset.card : ℝ) ↔ G.edgeFinset.card = 0)\n",
+    "state": "preparing",
+    "target_digest": "a4be1f612ed5a5d8f27a66d4fa167d722ad376b359efe02ea1f71e25d353ebc9"
+  },
+  "target_id": "proposition"
+}
